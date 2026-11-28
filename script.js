@@ -23,6 +23,7 @@ const playMusic = (track, pause = false) => {
     songInfo.innerHTML = decodeURI(track.split("-")[0]);
 }
 function secondsToMinutesSeconds(totalSeconds) {
+    if(isNaN(totalSeconds)) return `00:00`;
     totalSeconds = Math.floor(totalSeconds);
     const minutes = Math.floor(totalSeconds / 60);
     const seconds = totalSeconds % 60;
@@ -67,6 +68,7 @@ async function main() {
     })
     let songTime = document.querySelector(".songTime");
     currentSong.addEventListener("timeupdate", () => {
+
         songTime.innerHTML = `${secondsToMinutesSeconds(currentSong.currentTime)}/${secondsToMinutesSeconds(currentSong.duration)}`
         document.querySelector(".circle").style.left=(currentSong.currentTime*100)/currentSong.duration+"%"
     })
@@ -84,6 +86,9 @@ async function main() {
     document.querySelector(".close").addEventListener("click",()=>{
         let left=document.querySelector(".left");
         left.style.left=-200+"%"
+    })
+    previous.addEventListener("click",()=>{
+        
     })
 
 }
