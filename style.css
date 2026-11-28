@@ -235,7 +235,8 @@ body {
     justify-content: space-between;
     padding:0px 12px;
 }
-.songInfo, .songTime{
+.songInfo, .timevol{
+    width: 150px;
     color: black;
     font-size: 16px;
     font-weight: bolder;
@@ -276,9 +277,7 @@ body {
     .right .player{
         width: 100%;
     }
-    .songInfo, .songTime{
-    padding:0px 50px;
-    }
+
     .library .info{
         font-size: 12px;
         width: 120px;
@@ -293,7 +292,7 @@ body {
     font-size: 12px;
     padding: 0px 0px;
 }
-  .songInfo{
+  .songInfo,.timevol{
     width: 100px;
   }
 }
@@ -304,6 +303,16 @@ body {
    .spotify-playlists .card{
     width: 90vw;
    }
+}
+.timevol{
+    width: 150px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: flex-start;
+}
+.timevol img{
+    width: 18px;
 }
 
 
