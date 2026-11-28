@@ -98,6 +98,20 @@ async function main() {
             playMusic(songs[index+1])
         }
     })
+    document.querySelector(".volume").getElementsByTagName("img")[0].addEventListener("click",()=>{
+        if(currentSong.muted){
+         currentSong.muted=false
+         document.querySelector(".volume").getElementsByTagName("img")[0].src="assets/volume.svg"
+         document.querySelector(".volume").getElementsByTagName("img")[0].style.width=18+"px"
+        }
+        
+        else{
+         currentSong.muted=true
+         document.querySelector(".volume").getElementsByTagName("img")[0].src="assets/unmute.svg"
+         document.querySelector(".volume").getElementsByTagName("img")[0].style.width=25+"px"
+        }
+            
+    })
 
 }
 main()
