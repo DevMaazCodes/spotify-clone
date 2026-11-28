@@ -84,7 +84,6 @@ async function main() {
     document.querySelector(".close").addEventListener("click",()=>{
         let left=document.querySelector(".left");
         left.style.left=-200+"%"
-        left.style.backgroundColor="black"
     })
 
 }

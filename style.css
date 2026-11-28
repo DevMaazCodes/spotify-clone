@@ -92,7 +92,7 @@ body {
     gap: 20px;
     flex-wrap: wrap;
     max-height: 70vh;
-    overflow-y: scroll;
+    overflow-y: auto;
 }
 
 .spotify-playlists .card {
@@ -264,7 +264,7 @@ body {
         left:-200%;
         z-index: 1;
         transition: left 1s ease-in-out;
-        width: 100vw;
+        width: 360px;
     }
     .right{
         width: 100vw;
@@ -275,15 +275,7 @@ body {
     }
     .songInfo, .songTime{
     padding:0px 50px;
-}
-}
-@media screen and (max-width:550px){
-    .songInfo, .songTime{
-    font-size: 12px;
-    padding: 0px 0px;
-}
-}
-@media screen and (max-width:430px){
+    }
     .library .info{
         font-size: 12px;
         width: 120px;
@@ -291,6 +283,21 @@ body {
     .playNow{
         font-size:12px
     }
+}
+
+@media screen and (max-width:550px){
+    .songInfo, .songTime{
+    font-size: 12px;
+    padding: 0px 0px;
+}
+}
+@media screen and (max-width:425px){
+   .card-container{
+    justify-content: center;
+   }
+   .spotify-playlists .card{
+    width: 90vw;
+   }
 }
 
 
