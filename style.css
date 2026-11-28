@@ -246,7 +246,16 @@ body {
 .hamburger{
     display: none;
 }
+.close{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: none;
+}
 @media screen and (max-width:1730px){
+    .close{
+        display: block;
+    }
     .hamburger{
         display: block;
     }
@@ -274,9 +283,14 @@ body {
     padding: 0px 0px;
 }
 }
-.close{
-    position: absolute;
-    top: 10px;
-    right: 10px;
+@media screen and (max-width:430px){
+    .library .info{
+        font-size: 12px;
+        width: 120px;
+    }
+    .playNow{
+        font-size:12px
+    }
 }
+
 

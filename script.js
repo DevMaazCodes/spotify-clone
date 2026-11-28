@@ -78,9 +78,13 @@ async function main() {
     document.querySelector(".hamburger").addEventListener("click",()=>{
         let left=document.querySelector(".left");
         left.style.left=0+"%"
-        // left.style.width=100+"vw"
         left.style.backgroundColor="black"
         
+    })
+    document.querySelector(".close").addEventListener("click",()=>{
+        let left=document.querySelector(".left");
+        left.style.left=-200+"%"
+        left.style.backgroundColor="black"
     })
 
 }
