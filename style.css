@@ -240,6 +240,9 @@ body {
     font-size: 16px;
     font-weight: bolder;
 }
+.songInfo{
+    width: 150px;
+}
 .nav{
     gap:8px
 }
@@ -290,6 +293,9 @@ body {
     font-size: 12px;
     padding: 0px 0px;
 }
+  .songInfo{
+    width: 100px;
+  }
 }
 @media screen and (max-width:425px){
    .card-container{

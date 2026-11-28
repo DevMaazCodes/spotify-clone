@@ -1,4 +1,5 @@
 console.log(`Let's start JS`)
+let songs,songUL;
 let currentSong = new Audio();
 async function getSongs() {
     let a = await fetch("/songs/");
@@ -32,9 +33,9 @@ function secondsToMinutesSeconds(totalSeconds) {
     return `${minutesStr}:${secondsStr}`;
 }
 async function main() {
-    let songs = await getSongs()
+    songs = await getSongs()
     playMusic(songs[0], true)
-    let songUL = document.querySelector(".songList").getElementsByTagName("ul")[0]
+    songUL = document.querySelector(".songList").getElementsByTagName("ul")[0]
     for (const song of songs) {
 
         songUL.innerHTML = songUL.innerHTML + `
@@ -68,7 +69,6 @@ async function main() {
     })
     let songTime = document.querySelector(".songTime");
     currentSong.addEventListener("timeupdate", () => {
-
         songTime.innerHTML = `${secondsToMinutesSeconds(currentSong.currentTime)}/${secondsToMinutesSeconds(currentSong.duration)}`
         document.querySelector(".circle").style.left=(currentSong.currentTime*100)/currentSong.duration+"%"
     })
@@ -88,7 +88,15 @@ async function main() {
         left.style.left=-200+"%"
     })
     previous.addEventListener("click",()=>{
-        
+        let index=songs.indexOf(currentSong.src.split("songs/")[1])
+        if(index-1>=0)
+        playMusic(songs[index-1])
+    })
+    next.addEventListener("click",()=>{
+        let index=songs.indexOf(currentSong.src.split("songs/")[1])
+        if(index+1<=songs.length-1){
+            playMusic(songs[index+1])
+        }
     })
 
 }
