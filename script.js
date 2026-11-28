@@ -75,6 +75,13 @@ async function main() {
         document.querySelector(".circle").style.left=percent+"%"
         currentSong.currentTime=currentSong.duration*percent/100
     })
+    document.querySelector(".hamburger").addEventListener("click",()=>{
+        let left=document.querySelector(".left");
+        left.style.left=0+"%"
+        // left.style.width=100+"vw"
+        left.style.backgroundColor="black"
+        
+    })
 
 }
 main()

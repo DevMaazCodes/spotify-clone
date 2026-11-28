@@ -10,6 +10,7 @@ body {
 }
 
 .left {
+    position: relative;
     width: 25vw;
     border-radius: 6px;
 }
@@ -253,6 +254,8 @@ body {
         position: absolute;
         left:-200%;
         z-index: 1;
+        transition: left 1s ease-in-out;
+        width: 100vw;
     }
     .right{
         width: 100vw;
@@ -270,5 +273,10 @@ body {
     font-size: 12px;
     padding: 0px 0px;
 }
+}
+.close{
+    position: absolute;
+    top: 10px;
+    right: 10px;
 }
 
