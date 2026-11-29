@@ -1,9 +1,9 @@
 console.log(`Let's start JS`)
 let songs,songUL;
 let currentSong = new Audio();
-let currfolder="Maaz";
-async function getSongs(currfolder) {
-    let a = await fetch(`/songs/${currfolder}`);
+let currfolder;
+async function getSongs(folder) {
+    let a = await fetch(folder);
     let response = await a.text();
     let div = document.createElement("div")
     div.innerHTML = response
@@ -16,7 +16,7 @@ async function getSongs(currfolder) {
     return songs
 }
 const playMusic = (track, pause = false) => {
-    currentSong.src = `/songs/` + track
+    currentSong.src = `/songs/${currfolder}/`+track
     if (!pause) {
         currentSong.play();
         play.src = "/assets/pause.svg"
@@ -34,7 +34,8 @@ function secondsToMinutesSeconds(totalSeconds) {
     return `${minutesStr}:${secondsStr}`;
 }
 async function main() {
-    songs = await getSongs(currfolder)
+    currfolder="Lovey%20Dovey"
+    songs = await getSongs(`songs/${currfolder}`)
     playMusic(songs[0], true)
     songUL = document.querySelector(".songList").getElementsByTagName("ul")[0]
     for (const song of songs) {
