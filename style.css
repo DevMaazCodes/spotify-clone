@@ -107,7 +107,7 @@ body {
 
 .spotify-playlists .card img {
     width: 100%;
-    object-fit: contain;
+    object-fit: cover;
 }
 
 .spotify-playlists .card p {

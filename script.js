@@ -33,6 +33,37 @@ function secondsToMinutesSeconds(totalSeconds) {
     const secondsStr = String(seconds).padStart(2, '0');
     return `${minutesStr}:${secondsStr}`;
 }
+async function displayCard(){
+    let a=await fetch(`songs`)
+    let response=await a.text()
+    let div=document.createElement("div")
+    div.innerHTML=response
+    let anchors=Array.from(div.getElementsByTagName("a")).forEach(async e=>{
+        if(e.href.includes("songs")){
+            let folder=e.href.split("songs%5C")[1]
+            let a=await fetch(`/songs/${folder}info.json`)
+            let response=await a.json()
+            document.querySelector(".card-container").innerHTML=document.querySelector(".card-container").innerHTML+`<div class="card">
+                            <div class="play">
+                                <img height="171.55" width="171.55" src="songs/${folder}/cover.jpg" alt="song ">
+                                <div class="playbtn">
+                                    <svg role="img" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"
+                                        fill="black">
+                                        <path
+                                            d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606">
+                                        </path>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            
+                            <h2>${response.heading}</h2>
+                            <p>${response.description}</p>
+                        </div>`
+        }
+    })
+}
+displayCard();
 async function main() {
     songs = await getSongs(`songs/${currfolder}`)
     playMusic(songs[0], true)
@@ -127,3 +158,13 @@ Array.from(document.getElementsByClassName("card")).forEach((e)=>{
        })
     }
 )
+document.querySelector(".card-container").addEventListener("click", (e) => {
+    let card = e.target.closest(".card");
+
+    if (card) {
+        currfolder = card.querySelector("h2").innerHTML;
+        play.src = "assets/play.svg";
+        document.querySelector(".circle").style.left = "0%";
+        main();
+    }
+});
