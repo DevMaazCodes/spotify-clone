@@ -1,7 +1,7 @@
 console.log(`Let's start JS`)
 let songs,songUL;
 let currentSong = new Audio();
-let currfolder;
+let currfolder="love";
 async function getSongs(folder) {
     let a = await fetch(folder);
     let response = await a.text();
@@ -34,10 +34,10 @@ function secondsToMinutesSeconds(totalSeconds) {
     return `${minutesStr}:${secondsStr}`;
 }
 async function main() {
-    currfolder="Lovey%20Dovey"
     songs = await getSongs(`songs/${currfolder}`)
     playMusic(songs[0], true)
     songUL = document.querySelector(".songList").getElementsByTagName("ul")[0]
+    songUL.innerHTML=""
     for (const song of songs) {
 
         songUL.innerHTML = songUL.innerHTML + `
@@ -59,7 +59,7 @@ async function main() {
             playMusic(e.getElementsByTagName("div")[0].firstElementChild.innerHTML)
         })
     })
-    play.addEventListener("click", () => {
+    play.onclick= () => {
         if (currentSong.paused) {
             currentSong.play();
             play.src = "/assets/pause.svg"
@@ -68,7 +68,7 @@ async function main() {
             currentSong.pause();
             play.src = "/assets/play.svg"
         }
-    })
+    }
     let songTime = document.querySelector(".songTime");
     currentSong.addEventListener("timeupdate", () => {
         songTime.innerHTML = `${secondsToMinutesSeconds(currentSong.currentTime)}/${secondsToMinutesSeconds(currentSong.duration)}`
@@ -89,17 +89,17 @@ async function main() {
         let left=document.querySelector(".left");
         left.style.left=-200+"%"
     })
-    previous.addEventListener("click",()=>{
+    previous.onclick=()=>{
         let index=songs.indexOf(currentSong.src.split(`${currfolder}/`)[1])
         if(index-1>=0)
         playMusic(songs[index-1])
-    })
-    next.addEventListener("click",()=>{
+    }
+    next.onclick=()=>{
         let index=songs.indexOf(currentSong.src.split(`${currfolder}/`)[1])
         if(index+1<=songs.length-1){
             playMusic(songs[index+1])
         }
-    })
+    }
     document.querySelector(".volume").getElementsByTagName("img")[0].addEventListener("click",()=>{
         if(currentSong.muted){
          currentSong.muted=false
@@ -116,3 +116,12 @@ async function main() {
     })
 }
 main()
+Array.from(document.getElementsByClassName("card")).forEach((e)=>{
+       e.addEventListener("click",()=>{
+       currfolder=e.getElementsByTagName("h2")[0].innerHTML
+       play.src="assets/play.svg"
+       document.getElementsByClassName("circle")[0].style.left=0+"%"
+       main()
+       })
+    }
+)
