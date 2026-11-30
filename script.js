@@ -69,26 +69,8 @@ async function main() {
             play.src = "/assets/play.svg"
         }
     }
-    let songTime = document.querySelector(".songTime");
-    currentSong.addEventListener("timeupdate", () => {
-        songTime.innerHTML = `${secondsToMinutesSeconds(currentSong.currentTime)}/${secondsToMinutesSeconds(currentSong.duration)}`
-        document.querySelector(".circle").style.left=(currentSong.currentTime*100)/currentSong.duration+"%"
-    })
-    document.querySelector(".seekbar").addEventListener("click",(e)=>{
-        let percent=(e.offsetX/e.target.getBoundingClientRect().width)*100
-        document.querySelector(".circle").style.left=percent+"%"
-        currentSong.currentTime=currentSong.duration*percent/100
-    })
-    document.querySelector(".hamburger").addEventListener("click",()=>{
-        let left=document.querySelector(".left");
-        left.style.left=0+"%"
-        left.style.backgroundColor="black"
-        
-    })
-    document.querySelector(".close").addEventListener("click",()=>{
-        let left=document.querySelector(".left");
-        left.style.left=-200+"%"
-    })
+    
+
     previous.onclick=()=>{
         let index=songs.indexOf(currentSong.src.split(`${currfolder}/`)[1])
         if(index-1>=0)
@@ -100,6 +82,13 @@ async function main() {
             playMusic(songs[index+1])
         }
     }
+}
+main()
+let songTime = document.querySelector(".songTime");
+    currentSong.addEventListener("timeupdate", () => {
+        songTime.innerHTML = `${secondsToMinutesSeconds(currentSong.currentTime)}/${secondsToMinutesSeconds(currentSong.duration)}`
+        document.querySelector(".circle").style.left=(currentSong.currentTime*100)/currentSong.duration+"%"
+    })
     document.querySelector(".volume").getElementsByTagName("img")[0].addEventListener("click",()=>{
         if(currentSong.muted){
          currentSong.muted=false
@@ -114,8 +103,21 @@ async function main() {
         }
             
     })
-}
-main()
+        document.querySelector(".seekbar").addEventListener("click",(e)=>{
+        let percent=(e.offsetX/e .target.getBoundingClientRect().width)*100
+        document.querySelector(".circle").style.left=percent+"%"
+        currentSong.currentTime=currentSong.duration*percent/100
+    })
+    document.querySelector(".hamburger").addEventListener("click",()=>{
+        let left=document.querySelector(".left");
+        left.style.left=0+"%"
+        left.style.backgroundColor="black"
+        
+    })
+    document.querySelector(".close").addEventListener("click",()=>{
+        let left=document.querySelector(".left");
+        left.style.left=-200+"%"
+    })
 Array.from(document.getElementsByClassName("card")).forEach((e)=>{
        e.addEventListener("click",()=>{
        currfolder=e.getElementsByTagName("h2")[0].innerHTML
