@@ -127,7 +127,7 @@ body {
     align-items: center;
     justify-content: center;
     position: absolute;
-    top: 150px;
+    bottom: 100px;
     right:12px;
     transition: all 0.5s ease-in;
     opacity: 0;
@@ -135,7 +135,7 @@ body {
 
 .card:hover{
     .playbtn{
-        top: 125px;
+        bottom: 120px;
         opacity: 1;
     }
 }
@@ -249,6 +249,7 @@ body {
     gap:8px
 }
 .hamburger{
+    cursor:pointer;
     display: none;
 }
 .close{
@@ -256,6 +257,7 @@ body {
     top: 10px;
     right: 10px;
     display: none;
+    cursor: pointer;
 }
 @media screen and (max-width:1730px){
     .close{
@@ -313,6 +315,7 @@ body {
     align-items: flex-start;
 }
 .timevol img{
+    cursor: pointer;
     width: 18px;
 }
 
