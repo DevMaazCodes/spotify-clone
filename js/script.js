@@ -11,12 +11,12 @@ async function getSongs(folder) {
     let songs = [];
     for (let index = 0; index < as.length; index++) {
         const element = as[index];
-        if (element.href.endsWith(".mp3")) songs.push(element.href.split(`${currfolder}%5C`)[1])
+        if (element.href.endsWith(".mp3")) songs.push(element.href.split(`${currfolder}/`)[1])
     }
     return songs
 }
 const playMusic = (track, pause = false) => {
-    currentSong.src = `/songs/${currfolder}/`+track
+    currentSong.src = `${window.location.origin}/songs/${currfolder}/`+track
     if (!pause) {
         currentSong.play();
         play.src = "/assets/pause.svg"
@@ -34,18 +34,18 @@ function secondsToMinutesSeconds(totalSeconds) {
     return `${minutesStr}:${secondsStr}`;
 }
 async function displayCard(){
-    let a=await fetch(`songs`)
+    let a=await fetch(`${window.location.origin}/songs`)
     let response=await a.text()
     let div=document.createElement("div")
     div.innerHTML=response
     let anchors=Array.from(div.getElementsByTagName("a")).forEach(async e=>{
         if(e.href.includes("songs")){
-            let folder=e.href.split("songs%5C")[1]
-            let a=await fetch(`/songs/${folder}info.json`)
+            let folder=e.href.split("songs/")[1]
+            let a=await fetch(`${window.location.origin}/songs/${folder}info.json`)
             let response=await a.json()
             document.querySelector(".card-container").innerHTML=document.querySelector(".card-container").innerHTML+`<div class="card">
                             <div class="play">
-                                <img height="171.55" width="171.55" src="songs/${folder}/cover.jpg" alt="song ">
+                                <img height="171.55" width="171.55" src="${window.location.origin}/songs/${folder}/cover.jpg" alt="song ">
                                 <div class="playbtn">
                                     <svg role="img" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"
                                         fill="black">
@@ -65,7 +65,7 @@ async function displayCard(){
 }
 displayCard();
 async function main() {
-    songs = await getSongs(`songs/${currfolder}`)
+    songs = await getSongs(`${window.location.origin}/songs/${currfolder}`)
     playMusic(songs[0], true)
     songUL = document.querySelector(".songList").getElementsByTagName("ul")[0]
     songUL.innerHTML=""
