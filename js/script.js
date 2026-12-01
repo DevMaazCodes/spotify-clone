@@ -40,8 +40,8 @@ async function displayCard(){
     div.innerHTML=response
     let anchors=Array.from(div.getElementsByTagName("a")).forEach(async e=>{
         if(e.href.includes("songs")){
-            let folder=e.href.split("songs/")[1]
-            let a=await fetch(`${window.location.origin}/songs/${folder}info.json`)
+            let folder=e.href.split("songs/")[1].split("/")[0]
+            let a=await fetch(`${window.location.origin}/songs/${folder}/info.json`)
             let response=await a.json()
             document.querySelector(".card-container").innerHTML=document.querySelector(".card-container").innerHTML+`<div class="card">
                             <div class="play">
@@ -149,15 +149,6 @@ let songTime = document.querySelector(".songTime");
         let left=document.querySelector(".left");
         left.style.left=-200+"%"
     })
-Array.from(document.getElementsByClassName("card")).forEach((e)=>{
-       e.addEventListener("click",()=>{
-       currfolder=e.getElementsByTagName("h2")[0].innerHTML
-       play.src="assets/play.svg"
-       document.getElementsByClassName("circle")[0].style.left=0+"%"
-       main()
-       })
-    }
-)
 document.querySelector(".card-container").addEventListener("click", (e) => {
     let card = e.target.closest(".card");
 
