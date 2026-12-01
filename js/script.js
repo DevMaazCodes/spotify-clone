@@ -1,7 +1,7 @@
 console.log(`Let's start JS`)
 let songs,songUL;
 let currentSong = new Audio();
-let currfolder="Love";
+let currfolder="love";
 async function getSongs(folder) {
     let a = await fetch(folder);
     let response = await a.text();
@@ -16,7 +16,7 @@ async function getSongs(folder) {
     return songs
 }
 const playMusic = (track, pause = false) => {
-    currentSong.src = `${window.location.origin}/songs/${currfolder}/`+track
+    currentSong.src = `/songs/${currfolder}/`+track
     if (!pause) {
         currentSong.play();
         play.src = "/assets/pause.svg"
@@ -34,18 +34,18 @@ function secondsToMinutesSeconds(totalSeconds) {
     return `${minutesStr}:${secondsStr}`;
 }
 async function displayCard(){
-    let a=await fetch(`${window.location.origin}/songs`)
+    let a=await fetch(`songs`)
     let response=await a.text()
     let div=document.createElement("div")
     div.innerHTML=response
     let anchors=Array.from(div.getElementsByTagName("a")).forEach(async e=>{
         if(e.href.includes("songs")){
-            let folder=e.href.split("songs/")[1].split("/")[0]
-            let a=await fetch(`${window.location.origin}/songs/${folder}/info.json`)
+            let folder=e.href.split("songs/")[1]
+            let a=await fetch(`/songs/${folder}info.json`)
             let response=await a.json()
             document.querySelector(".card-container").innerHTML=document.querySelector(".card-container").innerHTML+`<div class="card">
                             <div class="play">
-                                <img height="171.55" width="171.55" src="${window.location.origin}/songs/${folder}/cover.jpg" alt="song ">
+                                <img height="171.55" width="171.55" src="songs/${folder}/cover.jpg" alt="song ">
                                 <div class="playbtn">
                                     <svg role="img" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"
                                         fill="black">
@@ -65,7 +65,7 @@ async function displayCard(){
 }
 displayCard();
 async function main() {
-    songs = await getSongs(`${window.location.origin}/songs/${currfolder}`)
+    songs = await getSongs(`songs/${currfolder}`)
     playMusic(songs[0], true)
     songUL = document.querySelector(".songList").getElementsByTagName("ul")[0]
     songUL.innerHTML=""
@@ -149,6 +149,15 @@ let songTime = document.querySelector(".songTime");
         let left=document.querySelector(".left");
         left.style.left=-200+"%"
     })
+Array.from(document.getElementsByClassName("card")).forEach((e)=>{
+       e.addEventListener("click",()=>{
+       currfolder=e.getElementsByTagName("h2")[0].innerHTML
+       play.src="assets/play.svg"
+       document.getElementsByClassName("circle")[0].style.left=0+"%"
+       main()
+       })
+    }
+)
 document.querySelector(".card-container").addEventListener("click", (e) => {
     let card = e.target.closest(".card");
 
