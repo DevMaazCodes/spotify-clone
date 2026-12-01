@@ -1,7 +1,7 @@
 console.log(`Let's start JS`)
 let songs,songUL;
 let currentSong = new Audio();
-let currfolder="love";
+let currfolder="Love";
 async function getSongs(folder) {
     let a = await fetch(folder);
     let response = await a.text();
@@ -11,7 +11,7 @@ async function getSongs(folder) {
     let songs = [];
     for (let index = 0; index < as.length; index++) {
         const element = as[index];
-        if (element.href.endsWith(".mp3")) songs.push(element.href.split(`${currfolder}/`)[1])
+        if (element.href.endsWith(".mp3")) songs.push(element.href.split(`${currfolder}%5C`)[1])
     }
     return songs
 }
@@ -40,7 +40,7 @@ async function displayCard(){
     div.innerHTML=response
     let anchors=Array.from(div.getElementsByTagName("a")).forEach(async e=>{
         if(e.href.includes("songs")){
-            let folder=e.href.split("songs/")[1]
+            let folder=e.href.split("songs%5C")[1]
             let a=await fetch(`/songs/${folder}info.json`)
             let response=await a.json()
             document.querySelector(".card-container").innerHTML=document.querySelector(".card-container").innerHTML+`<div class="card">
@@ -167,4 +167,4 @@ document.querySelector(".card-container").addEventListener("click", (e) => {
         document.querySelector(".circle").style.left = "0%";
         main();
     }
-});
+}); 
