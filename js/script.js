@@ -1,7 +1,7 @@
 console.log(`Let's start JS`)
 let songs,songUL;
 let currentSong = new Audio();
-let currfolder="love";
+let currfolder="Love";
 async function getSongs(folder) {
     let a = await fetch(folder);
     let response = await a.text();
